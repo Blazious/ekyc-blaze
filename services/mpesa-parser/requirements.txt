@@ -1,0 +1,5 @@
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+pdfplumber>=0.11,<1.0
+thefuzz[speedup]>=0.22,<1.0
+python-multipart>=0.0.9,<1.0

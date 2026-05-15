@@ -1,0 +1,58 @@
+# KYC Document Extractor with Mindee API Configuration
+
+mindee:
+  api:
+    timeout: 60
+    max_retries: 3
+    retry_delay: 1
+
+  # Informational labels plus the env var name that should hold the V2 model ID.
+  models:
+    passport:
+      label: "Passport"
+      model_id_env: "MINDEE_MODEL_ID_PASSPORT"
+    driver_license:
+      label: "Driver License"
+      model_id_env: "MINDEE_MODEL_ID_DRIVER_LICENSE"
+    id_card:
+      label: "International ID"
+      model_id_env: "MINDEE_MODEL_ID_ID_CARD"
+    invoice:
+      label: "Invoice"
+      model_id_env: "MINDEE_MODEL_ID_INVOICE"
+    receipt:
+      label: "Receipt"
+      model_id_env: "MINDEE_MODEL_ID_RECEIPT"
+
+  document_types:
+    passport:
+      model: "passport"
+      model_id_env: "MINDEE_MODEL_ID_PASSPORT"
+      confidence_threshold: 0.7
+    driver_license:
+      model: "driver_license"
+      model_id_env: "MINDEE_MODEL_ID_DRIVER_LICENSE"
+      confidence_threshold: 0.7
+    id_card:
+      model: "id_card"
+      model_id_env: "MINDEE_MODEL_ID_ID_CARD"
+      confidence_threshold: 0.7
+    invoice:
+      model: "invoice"
+      model_id_env: "MINDEE_MODEL_ID_INVOICE"
+      confidence_threshold: 0.7
+    receipt:
+      model: "receipt"
+      model_id_env: "MINDEE_MODEL_ID_RECEIPT"
+      confidence_threshold: 0.7
+
+output:
+  formats: ["json", "csv"]
+  save_raw_response: true
+  timestamp_format: "%Y%m%d_%H%M%S"
+
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+  rotation: "500 MB"
+  retention: "10 days"

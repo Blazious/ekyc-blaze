@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Smooth animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+/* ── KYC Step Illustration Animations ─────────────────────────── */
+@keyframes draw-stroke {
+  from { stroke-dashoffset: 400; }
+  to   { stroke-dashoffset: 0;   }
+}
+
+@keyframes scan-line {
+  0%   { transform: translateY(0px);  opacity: 1;   }
+  50%  { transform: translateY(56px); opacity: 0.3; }
+  100% { transform: translateY(0px);  opacity: 1;   }
+}
+
+@keyframes pulse-ring {
+  0%,100% { transform: scale(0.95); opacity: 0.7; }
+  50%     { transform: scale(1.05); opacity: 0.2; }
+}
+
+@keyframes bounce-check {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.25); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float-ud {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-7px); }
+}
+
+@keyframes signal-bars {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.3; }
+}
+
+.kyc-draw        { stroke-dasharray:400; animation: draw-stroke 1.2s ease-out forwards; }
+.kyc-scan        { animation: scan-line 2.2s ease-in-out infinite; }
+.kyc-pulse       { animation: pulse-ring 2s ease-in-out infinite; }
+.kyc-bounce-in   { animation: bounce-check 0.5s cubic-bezier(.17,.67,.35,1.4) forwards; }
+.kyc-float       { animation: float-ud 3s ease-in-out infinite; }
+.kyc-bars        { animation: signal-bars 1.2s ease-in-out infinite; }
